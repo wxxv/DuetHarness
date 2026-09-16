@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duetharness"
+version = "0.1.0"
+description = "DuetHarness: alternating RL of an agent policy and an editable harness"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# Both halves share one conda env; see scripts/setup_env.sh, which installs the
+# WebShop runtime (pyserini/Lucene, spacy) that has no PyPI-resolvable pin here.
+env = ["fastapi", "uvicorn[standard]"]
+loop = ["tinker-cookbook", "httpx"]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["duet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]

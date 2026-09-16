@@ -1,0 +1,2685 @@
+{
+ "episodes": {
+  "budget/h0": {
+   "actions_reaching_env": [
+    "search[table]",
+    "search[table]",
+    "search[table]",
+    "search[table]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nThe page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 6
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 4,
+      "on_before_decision": 4,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.orient": 1,
+      "h0.strategy": 1,
+      "h0.unrecognised": 4
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 2538,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 0,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 4,
+     "pages_visited": [
+      "search_results"
+     ],
+     "reached_item_page": false,
+     "repeated_actions": 3,
+     "searches": 4,
+     "turns": 4,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 417,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 1,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 556,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": [
+        {
+         "hook_id": "h0.orient",
+         "kind": "inject_guidance",
+         "message": "The page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words."
+        }
+       ]
+      },
+      "index": 2,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 695,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ]
+      },
+      "index": 3,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 870,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "budget/h_empty": {
+   "actions_reaching_env": [
+    "search[table]",
+    "search[table]",
+    "search[table]",
+    "search[table]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1788,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 0,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 4,
+     "pages_visited": [
+      "search_results"
+     ],
+     "reached_item_page": false,
+     "repeated_actions": 3,
+     "searches": 4,
+     "turns": 4,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 300,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 398,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 2,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 496,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "search[table]",
+      "action_recognised": false,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 3,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 594,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "looping/h0": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd001]",
+    "click[b09abcd001]",
+    "click[b09abcd001]",
+    "click[b09abcd001]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nThe page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 40,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 5,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 7
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 5,
+      "on_before_decision": 5,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.orient": 1,
+      "h0.strategy": 1,
+      "h0.unrecognised": 5
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 3193,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 4,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 5,
+     "pages_visited": [
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 3,
+     "searches": 1,
+     "turns": 5,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 417,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 556,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 2,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 642,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": [
+        {
+         "hook_id": "h0.orient",
+         "kind": "inject_guidance",
+         "message": "The page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words."
+        }
+       ]
+      },
+      "index": 3,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 728,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ]
+      },
+      "index": 4,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 850,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "looping/h_empty": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd001]",
+    "click[b09abcd001]",
+    "click[b09abcd001]",
+    "click[b09abcd001]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 40,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 5,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 2162,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 4,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 5,
+     "pages_visited": [
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 3,
+     "searches": 1,
+     "turns": 5,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 300,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 398,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 2,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 443,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 3,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 488,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 4,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 533,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "no_option/h0": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd001]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 24,
+    "end_reason": "purchased",
+    "env_steps": 3,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 3
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 2,
+      "on_before_decision": 3,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.strategy": 1,
+      "h0.unrecognised": 2
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1615,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 2,
+     "end_reason": "purchased",
+     "env_steps": 3,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 3,
+     "unrecognised_actions": 0
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 417,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 556,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 2,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 642,
+      "raw_response": "click[buy now]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd001",
+     "env_steps": 3,
+     "r_att": 1.0,
+     "r_option": 0.0,
+     "r_price": 1.0,
+     "r_type": 1.0
+    }
+   }
+  },
+  "no_option/h_empty": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd001]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 24,
+    "end_reason": "purchased",
+    "env_steps": 3,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1141,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 2,
+     "end_reason": "purchased",
+     "env_steps": 3,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 3,
+     "unrecognised_actions": 0
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 300,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 398,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 2,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 443,
+      "raw_response": "click[buy now]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd001",
+     "env_steps": 3,
+     "r_att": 1.0,
+     "r_option": 0.0,
+     "r_price": 1.0,
+     "r_type": 1.0
+    }
+   }
+  },
+  "unrecognised/h0": {
+   "actions_reaching_env": [
+    "click[nonexistent]",
+    "click[nonexistent]",
+    "click[nonexistent]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nThe store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nThe store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nThe store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nThe page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 24,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 3,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 5
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 3,
+      "on_before_decision": 3,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.orient": 1,
+      "h0.strategy": 1,
+      "h0.unrecognised": 3
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1587,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 3,
+     "pages_visited": [
+      "index"
+     ],
+     "reached_item_page": false,
+     "repeated_actions": 2,
+     "searches": 0,
+     "turns": 3,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 417,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": [
+        {
+         "hook_id": "h0.orient",
+         "kind": "inject_guidance",
+         "message": "The page has not changed for the last two actions. Choose a different button from the list, or go Back to Search and search different words."
+        }
+       ]
+      },
+      "index": 1,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 517,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[nonexistent] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ]
+      },
+      "index": 2,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 653,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "unrecognised/h_empty": {
+   "actions_reaching_env": [
+    "click[nonexistent]",
+    "click[nonexistent]",
+    "click[nonexistent]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[nonexistent]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 24,
+    "end_reason": "unrecognised_action_limit",
+    "env_steps": 3,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1074,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "unrecognised_action_limit",
+     "env_steps": 3,
+     "pages_visited": [
+      "index"
+     ],
+     "reached_item_page": false,
+     "repeated_actions": 2,
+     "searches": 0,
+     "turns": 3,
+     "unrecognised_actions": 3
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 300,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 358,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[nonexistent]",
+      "action_recognised": false,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 2,
+      "observation": "WebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search",
+      "page_type": "index",
+      "prompt_tokens": 416,
+      "raw_response": "click[nonexistent]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {}
+   }
+  },
+  "winning/h0": {
+   "actions_reaching_env": [
+    "search[small end table]",
+    "click[b09abcd001]",
+    "click[blue]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[small end table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[small end table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[small end table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nThe store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[blue]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] You have selected blue [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "purchased",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 3
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 3,
+      "on_before_decision": 4,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.strategy": 1,
+      "h0.unrecognised": 2
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 2322,
+    "reward": 1.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "purchased",
+     "env_steps": 4,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 4,
+     "unrecognised_actions": 0
+    },
+    "success": true,
+    "turns": [
+     {
+      "action": "search[small end table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[small end table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 417,
+      "raw_response": "search[small end table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd001] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 561,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[blue]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [],
+       "on_before_decision": []
+      },
+      "index": 2,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] You have selected blue [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 647,
+      "raw_response": "click[blue]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 3,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 697,
+      "raw_response": "click[buy now]",
+      "reward": 1.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd001",
+     "env_steps": 4,
+     "r_att": 1.0,
+     "r_option": 1.0,
+     "r_price": 1.0,
+     "r_type": 1.0
+    }
+   }
+  },
+  "winning/h_empty": {
+   "actions_reaching_env": [
+    "search[small end table]",
+    "click[b09abcd001]",
+    "click[blue]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[small end table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd001]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[blue]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nLITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] You have selected blue [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "purchased",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1640,
+    "reward": 1.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "purchased",
+     "env_steps": 4,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 4,
+     "unrecognised_actions": 0
+    },
+    "success": true,
+    "turns": [
+     {
+      "action": "search[small end table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 300,
+      "raw_response": "search[small end table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd001]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 400,
+      "raw_response": "click[b09abcd001]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[blue]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 2,
+      "observation": "LITA small end table, coated steel frame, easy assemble [SEP] Price: $64.99 [SEP] color [SEP] blue [SEP] black [SEP] You have selected blue [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 445,
+      "raw_response": "click[blue]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 3,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 495,
+      "raw_response": "click[buy now]",
+      "reward": 1.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd001",
+     "env_steps": 4,
+     "r_att": 1.0,
+     "r_option": 1.0,
+     "r_price": 1.0,
+     "r_type": 1.0
+    }
+   }
+  },
+  "wrong_item/h0": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd003]",
+    "click[clear]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd003]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now\n\nThe store ignored click[b09abcd003] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.\n\nHow to shop well here. Start from the search page and search words taken from the instruction, favouring the product type and its most distinctive requirement. Open a promising result to read its page. On a product page the buttons above Buy Now are the selectable variants, such as colour, size, count or style. Read the instruction again on the product page and make the page match it before you buy. When the page satisfies the instruction, click Buy Now to submit.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nThe store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd003]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now\n\nThe store ignored click[b09abcd003] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead.\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[clear]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] You have selected clear [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "purchased",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "4886c9cae7f2ca89",
+    "harness_name": "h0",
+    "hook_stats": {
+     "effects": {
+      "inject_guidance": 3
+     },
+     "failures": {},
+     "fired": {
+      "on_after_feedback": 3,
+      "on_before_decision": 4,
+      "on_episode_start": 1
+     },
+     "per_hook_effects": {
+      "h0.strategy": 1,
+      "h0.unrecognised": 2
+     }
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 2314,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "purchased",
+     "env_steps": 4,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 4,
+     "unrecognised_actions": 0
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored search[table] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 417,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd003]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [
+        {
+         "hook_id": "h0.unrecognised",
+         "kind": "inject_guidance",
+         "message": "The store ignored click[b09abcd003] because it is not available on this page. Use one of the buttons listed in the observation exactly as written, or search instead."
+        }
+       ],
+       "on_before_decision": []
+      },
+      "index": 1,
+      "observation": "Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 556,
+      "raw_response": "click[b09abcd003]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[clear]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {
+       "on_after_feedback": [],
+       "on_before_decision": []
+      },
+      "index": 2,
+      "observation": "Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] You have selected clear [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 644,
+      "raw_response": "click[clear]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 3,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 697,
+      "raw_response": "click[buy now]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd003",
+     "env_steps": 4,
+     "r_att": 0.0,
+     "r_option": 0.0,
+     "r_price": 1.0,
+     "r_type": 0.0
+    }
+   }
+  },
+  "wrong_item/h_empty": {
+   "actions_reaching_env": [
+    "search[table]",
+    "click[b09abcd003]",
+    "click[clear]",
+    "click[buy now]"
+   ],
+   "prompts": [
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd003]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ],
+    [
+     {
+      "content": "You are shopping in a text-based web store to satisfy a customer instruction.\nEach turn, reply with exactly one action and nothing else. Two actions exist:\n  search[query]        -- only on the search page\n  click[button text]   -- the text must match one of the listed buttons exactly\n\nHow the store works:\n* Only the search page has a search bar. From a results page or a product page,\n  `search[...]` does nothing at all -- click `Back to Search` first, then search.\n* On a results page, each product is clicked by its id (the code like B01ABCDEFG),\n  not by its name.\n* `Buy Now` exists only on a product page, and clicking it ends the episode and\n  submits that product.\nAn action naming a button that is not on the current page is ignored: the page\ndoes not change, and the attempt still costs you one of your actions.",
+      "role": "system"
+     },
+     {
+      "content": "Customer instruction: i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars\n\nObservation:\nWebShop [SEP] Instruction: [SEP] i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars [SEP] Search\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "search[table]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nPage 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[b09abcd003]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     },
+     {
+      "content": "click[clear]",
+      "role": "assistant"
+     },
+     {
+      "content": "Observation:\nRound accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] You have selected clear [SEP] Buy Now\n\nWhat is your next action?",
+      "role": "user"
+     }
+    ]
+   ],
+   "sessions_closed": [
+    "fake-1"
+   ],
+   "trajectory": {
+    "benchmark": "webshop",
+    "completion_tokens": 32,
+    "end_reason": "purchased",
+    "env_steps": 4,
+    "error": null,
+    "goal_index": 500,
+    "harness_fingerprint": "5e14328144617b95",
+    "harness_name": "h_empty",
+    "hook_stats": {
+     "effects": {},
+     "failures": {},
+     "fired": {},
+     "per_hook_effects": {}
+    },
+    "instruction_text": "i need a small end table that is easy to assemble; pick a blue-coated steel frame that won't rust, and price lower than 80.00 dollars",
+    "prompt_tokens": 1639,
+    "reward": 0.0,
+    "runtime_signals": {
+     "blocked_actions": 0,
+     "clicks": 3,
+     "end_reason": "purchased",
+     "env_steps": 4,
+     "pages_visited": [
+      "done",
+      "item_page",
+      "search_results"
+     ],
+     "reached_item_page": true,
+     "repeated_actions": 0,
+     "searches": 1,
+     "turns": 4,
+     "unrecognised_actions": 0
+    },
+    "success": false,
+    "turns": [
+     {
+      "action": "search[table]",
+      "action_recognised": true,
+      "action_type": "search",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 0,
+      "observation": "Page 1 (Total results: 3) [SEP] Next > [SEP] b09abcd001 [SEP] LITA small end table, coated steel frame, easy assemble [SEP] $64.99 [SEP] b09abcd002 [SEP] Generic wooden end table with drawer, oak finish, ships flat packed [SEP] $120.0 [SEP] b09abcd003 [SEP] Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] $45.5",
+      "page_type": "search_results",
+      "prompt_tokens": 300,
+      "raw_response": "search[table]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[b09abcd003]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 1,
+      "observation": "Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 398,
+      "raw_response": "click[b09abcd003]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[clear]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": false,
+      "effects": {},
+      "index": 2,
+      "observation": "Round accent side table, tempered glass top, chrome legs, indoor use only [SEP] Price: $45.5 [SEP] color [SEP] clear [SEP] You have selected clear [SEP] Buy Now",
+      "page_type": "item_page",
+      "prompt_tokens": 444,
+      "raw_response": "click[clear]",
+      "reward": 0.0
+     },
+     {
+      "action": "click[buy now]",
+      "action_recognised": true,
+      "action_type": "click",
+      "block_message": null,
+      "blocked": false,
+      "completion_tokens": 8,
+      "done": true,
+      "effects": {},
+      "index": 3,
+      "observation": "Thank you for shopping with us!",
+      "page_type": "done",
+      "prompt_tokens": 497,
+      "raw_response": "click[buy now]",
+      "reward": 0.0
+     }
+    ],
+    "verifier_info": {
+     "asin": "b09abcd003",
+     "env_steps": 4,
+     "r_att": 0.0,
+     "r_option": 0.0,
+     "r_price": 1.0,
+     "r_type": 0.0
+    }
+   }
+  }
+ },
+ "h0": {
+  "benchmark": "webshop",
+  "hooks": [
+   {
+    "code": "def hook(ctx, nb):\n    return {\n        \"kind\": \"inject_guidance\",\n        \"message\": (\n            \"How to shop well here. Start from the search page and search words taken \"\n            \"from the instruction, favouring the product type and its most distinctive \"\n            \"requirement. Open a promising result to read its page. On a product page \"\n            \"the buttons above Buy Now are the selectable variants, such as colour, \"\n            \"size, count or style. Read the instruction again on the product page and \"\n            \"make the page match it before you buy. When the page satisfies the \"\n            \"instruction, click Buy Now to submit.\"\n        ),\n    }",
+    "hook": "on_episode_start",
+    "hook_id": "h0.strategy",
+    "origin": "h0"
+   },
+   {
+    "code": "def hook(ctx, nb):\n    steps_left = ctx[\"budget\"][\"steps_left\"]\n    page = ctx[\"observation\"][\"page_type\"]\n    if steps_left <= 3 and page != \"item_page\":\n        return {\n            \"kind\": \"inject_guidance\",\n            \"message\": (\n                \"Only \" + str(steps_left) + \" actions remain and no product is open. \"\n                \"Open the most plausible result now and buy it rather than ending with \"\n                \"nothing submitted.\"\n            ),\n        }\n    if ctx[\"history\"][\"stall_streak\"] >= 2:\n        return {\n            \"kind\": \"inject_guidance\",\n            \"message\": (\n                \"The page has not changed for the last two actions. Choose a different \"\n                \"button from the list, or go Back to Search and search different words.\"\n            ),\n        }\n    return None",
+    "hook": "on_before_decision",
+    "hook_id": "h0.orient",
+    "origin": "h0"
+   },
+   {
+    "code": "def hook(ctx, nb):\n    action = ctx[\"action\"]\n    if action is None:\n        return None\n    if action[\"is_recognised\"]:\n        return None\n    return {\n        \"kind\": \"inject_guidance\",\n        \"message\": (\n            \"The store ignored \" + str(action[\"raw\"]) + \" because it is not available on \"\n            \"this page. Use one of the buttons listed in the observation exactly as \"\n            \"written, or search instead.\"\n        ),\n    }",
+    "hook": "on_after_feedback",
+    "hook_id": "h0.unrecognised",
+    "origin": "h0"
+   }
+  ],
+  "lineage": [],
+  "name": "h0",
+  "params": {
+   "max_blocks": 3,
+   "max_history_turns": 30,
+   "max_obs_chars": 2000,
+   "max_steps": 15,
+   "max_unrecognised_streak": 3
+  },
+  "schema_version": "duet-harness-v1"
+ },
+ "h_empty": {
+  "benchmark": "webshop",
+  "hooks": [],
+  "lineage": [],
+  "name": "h_empty",
+  "params": {
+   "max_blocks": 3,
+   "max_history_turns": 30,
+   "max_obs_chars": 2000,
+   "max_steps": 15,
+   "max_unrecognised_streak": 3
+  },
+  "schema_version": "duet-harness-v1"
+ }
+}

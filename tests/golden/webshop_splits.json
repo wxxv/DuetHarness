@@ -1,0 +1,26 @@
+{
+ "dev": {
+  "count": 1000,
+  "sha256": "a3ac0e917929ecfc87d01629cdf248db1ec84141909dcdb0779567e6de63bb1d"
+ },
+ "gold_dev": {
+  "count": 1000,
+  "sha256": "2497ae7153ab132024696a61ad078ea77855f6d41e9bdce1ffdba52b726d45a0"
+ },
+ "test": {
+  "count": 500,
+  "sha256": "bc2572532c18b175762200a4971b539c162eb6875ffdf7cb4119a24bb01544b8"
+ },
+ "train": {
+  "count": 10587,
+  "sha256": "2b549c27e088323d83eb0473224ead96173a19e45280365509b47aa53a2ae198"
+ },
+ "train_rl": {
+  "count": 5294,
+  "sha256": "f152c533de39cc828ab834af75682bc00a9c381c4dc15df33a931dc6abee0f88"
+ },
+ "train_sft": {
+  "count": 5293,
+  "sha256": "3aa16b308df14c5b9f35c1e20dab0a47d396e79d8e1f48d168c1d4a79b510648"
+ }
+}

@@ -1,0 +1,12 @@
+# local data and checkpoints
+data/
+checkpoints/
+
+# third-party repository clone (re-fetched by scripts/setup_webshop_repo.sh)
+third_party/
+
+# experimental artifacts: trajectories, reports, checkpoint addresses, all local
+runs/
+
+# keys (TINKER_API_KEY, etc.)
+.env

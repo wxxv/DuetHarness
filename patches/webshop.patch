@@ -1,0 +1,54 @@
+diff --git a/web_agent_site/envs/__init__.py b/web_agent_site/envs/__init__.py
+index 2f7ab62..de04f3e 100644
+--- a/web_agent_site/envs/__init__.py
++++ b/web_agent_site/envs/__init__.py
+@@ -1,4 +1,4 @@
+-from gym.envs.registration import register
++from gymnasium.envs.registration import register
+ 
+ from web_agent_site.envs.web_agent_site_env import WebAgentSiteEnv
+ from web_agent_site.envs.web_agent_text_env import WebAgentTextEnv
+diff --git a/web_agent_site/envs/web_agent_site_env.py b/web_agent_site/envs/web_agent_site_env.py
+index eb4b012..122e146 100644
+--- a/web_agent_site/envs/web_agent_site_env.py
++++ b/web_agent_site/envs/web_agent_site_env.py
+@@ -1,4 +1,4 @@
+-import gym
++import gymnasium as gym
+ import random
+ import requests
+ import string
+@@ -6,7 +6,7 @@ import time
+ 
+ from bs4 import BeautifulSoup
+ from bs4.element import Comment
+-from gym import spaces
++from gymnasium import spaces
+ from os.path import join, dirname, abspath
+ from selenium import webdriver
+ from selenium.webdriver.chrome.service import Service
+diff --git a/web_agent_site/envs/web_agent_text_env.py b/web_agent_site/envs/web_agent_text_env.py
+index 9c8d27b..44582f6 100644
+--- a/web_agent_site/envs/web_agent_text_env.py
++++ b/web_agent_site/envs/web_agent_text_env.py
+@@ -1,4 +1,4 @@
+-import gym
++import gymnasium as gym
+ import json
+ import random
+ import string
+diff --git a/web_agent_site/utils.py b/web_agent_site/utils.py
+index f1d7447..adc4c86 100644
+--- a/web_agent_site/utils.py
++++ b/web_agent_site/utils.py
+@@ -7,8 +7,8 @@ from os.path import dirname, abspath, join
+ BASE_DIR = dirname(abspath(__file__))
+ DEBUG_PROD_SIZE = None  # set to `None` to disable
+ 
+-DEFAULT_ATTR_PATH = join(BASE_DIR, '../data/items_ins_v2_1000.json')
+-DEFAULT_FILE_PATH = join(BASE_DIR, '../data/items_shuffle_1000.json')
++DEFAULT_ATTR_PATH = join(BASE_DIR, '../data/items_ins_v2.json')
++DEFAULT_FILE_PATH = join(BASE_DIR, '../data/items_shuffle.json')
+ DEFAULT_REVIEW_PATH = join(BASE_DIR, '../data/reviews.json')
+ 
+ FEAT_CONV = join(BASE_DIR, '../data/feat_conv.pt')
